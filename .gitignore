@@ -1,0 +1,14 @@
+# Never commit large third-party media files or local caches
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.gif
+*.zip
+*.rar
+*.7z
+03_本地视频/
+04_效果截图/
+05_动图预览/
+.DS_Store
+Thumbs.db
