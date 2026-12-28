@@ -1,0 +1,145 @@
+<style>
+.local-cover { position:relative; display:block; width:100%; background:#102c28 }
+.local-cover img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain }
+.local-cover span { position:absolute; left:12px; bottom:10px; padding:3px 10px;
+  color:white; background:#092421df; border-radius:20px; font-size:12px }
+.local-player { margin:0 0 16px }
+.local-player video,.local-player img { display:block; width:100%; max-height:52vh;
+  object-fit:contain; background:#102c28; border-radius:10px }
+.local-player .op { gap:6px; margin:8px 0 }
+.local-player small { color:var(--sub) }
+.local-player button:disabled { opacity:.5; cursor:default }
+</style>
+<script>
+(() => {
+  const byID = new Map(data.map(item => [item.id, item]));
+  const count = field => data.filter(item => item.local[field]).length;
+  document.title = '离线选片台 · ' + document.title;
+  const note = document.querySelector('.heroNote');
+  const strict = data.filter(item => ['明写 Astra', '官网演示'].includes(item.evidence)).length;
+  note.textContent =
+    '已关联本地视频 ' + count('video') + ' 条、截图 ' + count('pic') + ' 张、动图 ' +
+    count('gif') + ' 张。打开详情可播放重点片段。未关联素材的作品可联网查看原帖。' +
+    strict + ' 例明写 Astra 或来自官网，另 ' + (data.length - strict) + ' 例只写版本号或简写。';
+
+  function covers() {
+    for (const card of $('grid').querySelectorAll('.case')) {
+      const item = byID.get(card.querySelector('[data-open]')?.dataset.open);
+      if (!item) continue;
+      const {pic, video} = item.local;
+      if (pic) {
+        const button = document.createElement('button');
+        button.className = 'local-cover';
+        button.dataset.open = item.id;
+        button.setAttribute('aria-label', '打开 ' + item.title);
+        button.innerHTML = '<img loading="lazy" alt="" src="' + enc(pic) + '"><span>' +
+          (video ? '▶ ' + enc(item.cue) : '查看截图') + '</span>';
+        card.querySelector('.cardHead').after(button);
+      } else if (video) {
+        card.querySelector('.cardTags').insertAdjacentHTML('beforeend',
+          '<span class="tagPill">▶ 本地视频</span>');
+      }
+    }
+  }
+
+  let playing;
+  function stop() {
+    if (!playing) return;
+    playing.pause();
+    playing.removeAttribute('src');
+    playing.load();
+    playing = null;
+  }
+  function mount() {
+    stop();
+    if (!active) return;
+    const {video, pic, gif} = active.local;
+    if (!video && !pic && !gif) return;
+    const panel = document.createElement('section');
+    panel.className = 'local-player';
+    const tools = document.createElement('div');
+    tools.className = 'op';
+    for (const [label, src] of [['打开视频', video], ['查看截图', pic], ['查看动图', gif]]) {
+      if (src) tools.insertAdjacentHTML('beforeend', gotoLink(label, src));
+    }
+    panel.append(tools);
+    $('view').querySelector('.authorLine').after(panel);
+    if (!video) {
+      const image = new Image();
+      image.alt = active.title;
+      image.src = pic || gif;
+      panel.prepend(image);
+      return;
+    }
+    const film = document.createElement('video');
+    playing = film;
+    film.controls = film.playsInline = film.muted = true;
+    if (pic) film.poster = pic;
+    const info = document.createElement('small');
+    info.setAttribute('role', 'status');
+    panel.prepend(film);
+    panel.append(info);
+    const controls = document.createElement('div');
+    controls.className = 'op';
+    controls.innerHTML = '<button class="hot">播放选段</button><button>从头播放</button>' +
+      '<button>设为起点</button><button>设为终点</button><button>恢复推荐</button>';
+    controls.hidden = true;
+    controls.style.display = 'none';
+    film.after(controls);
+    const [clip, full, markIn, markOut, reset] = controls.children;
+    const item = active;
+    let start, end, limited;
+    function showTime() {
+      info.textContent = '选段 ' + start.toFixed(2) + ' – ' + end.toFixed(2) +
+        ' 秒 · 到终点暂停 · 调整仅在当前详情页生效';
+    }
+    function restore() {
+      start = item.start < film.duration ? item.start : 0;
+      end = Math.min(item.end, film.duration);
+      showTime();
+    }
+    function play(clipOnly) {
+      limited = clipOnly;
+      film.currentTime = limited ? start : 0;
+      film.play().catch(() => {}); // Native controls remain usable if autoplay is blocked.
+    }
+    clip.onclick = () => play(true);
+    full.onclick = () => play(false);
+    reset.onclick = () => { restore(); play(true); };
+    markIn.onclick = () => {
+      if (film.currentTime >= end) { info.textContent = '起点需早于终点。'; return; }
+      start = film.currentTime;
+      showTime();
+    };
+    markOut.onclick = () => {
+      if (film.currentTime <= start) { info.textContent = '终点需晚于起点。'; return; }
+      end = film.currentTime;
+      showTime();
+    };
+    film.ontimeupdate = () => {
+      if (limited && film.currentTime >= end) {
+        limited = false;
+        film.pause();
+      }
+    };
+    film.onloadedmetadata = () => {
+      if (film !== playing) return;
+      controls.hidden = false;
+      controls.style.display = 'flex';
+      restore();
+      play(true);
+    };
+    film.onerror = () => { info.textContent = '视频无法加载，请检查文件位置和浏览器的编码支持。'; };
+    film.src = video;
+  }
+
+  // Observe only direct replacements. Our additions are inside each card or detail.
+  new MutationObserver(covers).observe($('grid'), {childList:true});
+  new MutationObserver(() => {
+    if (!$('view').querySelector('.local-player')) mount();
+  }).observe($('view'), {childList:true});
+  $('box').addEventListener('close', stop);
+  covers();
+  if (active) mount();
+})();
+</script>

@@ -1,43 +1,47 @@
-# Astra 案例馆｜GPT-6.3 Astra 452例公开导览
+# Astra 案例馆
 
-一个纯静态、零依赖的单文件网页导览站，汇总整理了全网公开的 **452 个 GPT-6.3 Astra 演示案例**（覆盖 15 个领域，其中 **43 个附带在线试玩或开源源码链接**，**154 个包含作者公开指令信息**）。
+[**打开在线案例馆**](https://mengchenshi9-boop.github.io/astra-gallery/)　·　[下载完整开源包](https://github.com/mengchenshi9-boop/astra-gallery/releases/latest)　·　[按领域查找](catalog/README.md)　·　[读文章](articles/README.md)　·　[查原文短摘](catalog/excerpts.md)
 
-## 核心特性
+[![GPT-6.3 Astra 案例馆，452 个案例、15 个领域，附中文提示词](assets/cover-452-wide.png)](https://mengchenshi9-boop.github.io/astra-gallery/)
 
-- **开箱即用**：整个站点仅一个 `index.html` 文件（不到 1 MB），双击即可本地离线浏览，或直接通过 GitHub Pages 一键发布为在线导览站。
-- **精准筛选与检索**：支持按 15 个垂直领域、公众号推荐 8 连击、精选 45 条、含在线体验/源码、含公开指令、哔哩哔哩来源组合筛选，支持关键词和编号搜索。
-- **收藏与导出**：支持在浏览器内收藏心仪案例，一键导出附带原帖地址、作者署名和中文复现参考词的 Markdown 清单。
-- **零原片打包，尊重版权**：为保持仓库轻量化并严格尊重原作者画面版权，本开源仓库不打包转发任何第三方视频或动图文件，所有案例均提供直达原作者原帖与公开试玩页的入口。
+一只跑起来才看得见的霸王龙，一扇能算出阴影落点的百叶窗，一张能边看图边作答的试卷。想知道这些作品是怎么做出来的，可以从下面几条开始。
 
-## 领域分布（共 452 例）
+| 案例 | 先看哪里 | 能查到什么 |
+| --- | --- | --- |
+| [01 · 暂停后消失的霸王龙](https://mengchenshi9-boop.github.io/astra-gallery/#case-01) | 连续看三秒，再暂停 | [作者的英文要求](https://x.com/AnkanXplorer/status/2132201169212850413)，包括如何抽帧检查 |
+| [02 · 百叶窗要放下多少](https://mengchenshi9-boop.github.io/astra-gallery/#case-02) | 窗帘下移时，桌上最亮的地方有没有跟着挪 | 作者给了房间扫描和七张照片，想保住桌面阳光 |
+| [04 · 一张试卷变成互动课堂](https://mengchenshi9-boop.github.io/astra-gallery/#case-04) | 在辅助线出现前停一下 | 怎样把一道题拆成学生可以参与的步骤 |
+| [267 · 戳一下河豚](https://mengchenshi9-boop.github.io/astra-gallery/#case-267) | 点一下，观察软刺、眼睛和尾巴的变化 | [作者互动页](https://cute.finiyang.com/#puffer-jelly)右上角能看提示词 |
+| [321 · 用手机拍出输送机点云](https://mengchenshi9-boop.github.io/astra-gallery/#case-321) | 看滚筒和架体能否对上 CAD 轮廓 | 作者怎么用已知尺寸校准比例 |
 
-| 领域分类 | 案例数量 |
-| :--- | :---: |
-| 动画与视觉 | 44 |
-| 产品与交互 | 40 |
-| 教育与科普 | 37 |
-| 游戏与模拟 | 37 |
-| 影视与剪辑 | 36 |
-| 历史与人文 | 35 |
-| 城市与旅行 | 33 |
-| 开发与工具 | 31 |
-| 运动与分析 | 30 |
-| 自然与物理 | 25 |
-| 角色与建模 | 23 |
-| 建筑与设计 | 22 |
-| 办公与研究 | 21 |
-| 生活与空间 | 19 |
-| 商业与数据 | 19 |
+## 选择一种用法
 
-## 1 分钟开启 GitHub Pages 在线访问
+- **找灵感**　读[16 例精读](articles/closeups-16.md)、[45 例精选](articles/picks-45.md)或[452 例长文](articles/all-452.md)。[五篇专题](articles/README.md)也覆盖全部案例。
+- **找演示**　在[案例馆](https://mengchenshi9-boop.github.io/astra-gallery/)输入作者、关键词或精确编号 `#267`。41 例带体验、演示页或源码链接。可收藏并导出 Markdown，收藏保存在当前浏览器。
+- **找提示词**　[154 条原文短摘](catalog/excerpts.md)中，119 条是指令原文或片中指令，35 条是描述、参考写法等。另有 **452 条编辑撰写的中文练习**，未逐条运行，复现效果可能不同。
+- **整理数据**　下载 [CSV 表格](data/cases.csv) 或 [JSON 全量数据](data/cases.json)，按[字段说明](data/README.md)筛选。另有 [11 段附片的出处](data/supplements.csv)，不重复计入案例总数。
+- **离线使用**　下载解压后双击 `index.html` 即可浏览文字和筛选，打开原帖需要联网。有自己的视频时，可用[离线选片台](tools/README.md)按编号播放、跳转到建议区间。
+- **改封面**　[封面模板](assets/covers.html)只用 HTML 与 CSS 绘制。仓库附 [452 例横版](assets/cover-452-wide.png)、[方形](assets/cover-452-square.png)、[45 例横版](assets/cover-45-wide.png)和[方形](assets/cover-45-square.png)。
 
-1. 将本文件夹内的文件上传到你的 GitHub 公开仓库（推荐分支 `main` 根目录）。
-2. 进入仓库顶部菜单 **Settings** -> **Pages**。
-3. 在 **Build and deployment** 下的 Source 选择 `Deploy from a branch`，Branch 选择 `main` / `/ (root)`，点击 **Save**。
-4. 等待约 1 分钟，刷新页面即可拿到专属的在线访问链接（`https://<你的用户名>.github.io/<仓库名>/`）。
+## 收录范围
 
-## 免责与版权说明
+资料整理于 2026 年 12 月。398 例来自 X，53 例来自哔哩哔哩，1 例来自 OpenAI 官网。每条保留署名或发布账号、原帖、效果说明、指令来源、观看区间与注意事项。
 
-- 本站收录的 452 条案例均整理自 X、哔哩哔哩及 OpenAI 官方公开演示，已明确区分原作者披露信息与整理者补写的中文复现参考词。
-- 整理者未对 452 条案例逐一重跑验证，涉及耗时、费用、精度、工业下料、工程施工、财务核对或用火安全等内容请以原帖说明及专业人工复核为准。
-- 本仓库的 MIT 协议仅覆盖导览站前端代码与目录索引整理结构；全部原始演示画面、视频与项目创意版权归原作者所有。如原作者认为某条收录存在信息误差或希望移除，欢迎提交 Issue 联系处理。
+**432 例**明确标注 Astra 或来自官网。另有 19 例原帖只写 GPT-6.3，1 例简写 6.3A。需要严格区分型号时，在案例馆选择“明确标注 Astra 或官网”。45 例精选和 16 例精读都从这 432 例中选取。
+
+## 维护与复用
+
+网页可独立运行。需要修改时，用 Python 3.9+ 和标准库即可。编辑 [案例数据](data/cases.json) 或 [页面模板](src/index.template.html)，在仓库根目录运行以下命令。
+
+```sh
+python scripts/build.py
+python scripts/build.py --check
+```
+
+第一条命令生成网页、两份 CSV 和领域文档。第二条检查数据、链接格式和生成结果是否一致。文章和封面单独维护。提交更正时请附案例编号和可核对的公开来源。
+
+## 许可与署名
+
+代码、索引编排、原创说明、中文练习及封面使用 [MIT 许可](LICENSE)。第三方原文、作品与外链项目保留各自权利，详见[使用与署名说明](NOTICE.md)。视频、截图和动图在原平台查看，开源包不含第三方媒体文件。
+
+署名更正、失效链接或移除请求可通过 [Issues](https://github.com/mengchenshi9-boop/astra-gallery/issues) 提交，请勿公开个人联系方式或未授权材料。

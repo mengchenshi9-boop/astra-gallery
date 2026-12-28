@@ -1,14 +1,29 @@
-# Never commit large third-party media files or local caches
+# Keep third-party media, personal archives and local previews out of Git
 *.mp4
 *.mov
+*.webm
 *.avi
 *.mkv
 *.gif
+*.jpg
+*.jpeg
+*.webp
+*.png
+!assets/cover-*.png
+*.mp3
+*.m4a
+*.wav
 *.zip
 *.rar
 *.7z
 03_本地视频/
 04_效果截图/
 05_动图预览/
+06_来源与校验/
+09_公众号高清视频包/
+local-viewer.html
+__pycache__/
+.venv/
+.env*
 .DS_Store
 Thumbs.db

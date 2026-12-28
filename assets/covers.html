@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>封面排版 · GPT-6.3 Astra</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:#e6eae5;display:grid;gap:24px;padding:20px;width:max-content}
+.cover{position:relative;width:1800px;height:766px;overflow:hidden;isolation:isolate;font-family:"Microsoft YaHei","Segoe UI",Arial,sans-serif;color:#fffef2;background:radial-gradient(ellipse at 44% 110%,#12504a 0,transparent 55%),linear-gradient(110deg,#071f20,#0d3833 73%,#0b2a25)}
+.light{position:absolute;top:-50px;right:-5px;height:900px;width:835px;isolation:isolate;overflow:hidden;transform:skewY(-11deg);mask-image:linear-gradient(90deg,transparent,#000 34%);background:radial-gradient(ellipse at 66% 52%,#fcc37e 0,#de6e46 42%,#226a5e 61%,#214e46 72%,#0a2826 82%)}
+.sun{width:522px;height:522px;background:linear-gradient(#fffedb,#fff2a5 44%,#ffc067);border-radius:50%;position:absolute;top:154px;right:90px;transform:skewY(11deg);box-shadow:0 0 30px #fff6be31,0 0 143px 26px #ff974e85}
+.shadow{position:absolute;inset:-81px -50px;z-index:2;background:repeating-linear-gradient(0deg,#0a2c29 0px 10px,#103c32 13px,#27644c 30px,#397e61 36px,#9bbf80 37px,transparent 39px 82px);filter:drop-shadow(0 12px 6px #491c0b55)}
+.line{position:absolute;z-index:4;height:120%;width:4px;background:#17302a;left:80%;box-shadow:3px 0 #e3e897a8,-322px 0 #183c2d85,-319px 0 #edf2ad8a;top:-105px}
+.veil{position:absolute;z-index:5;inset:0;background:linear-gradient(100deg,#0b2f2c 0%,#0b302cba 19%,transparent 48%),linear-gradient(0deg,#0b2f2c99,transparent 38%)}
+.inner{position:absolute;left:109px;top:90px;z-index:5}
+.label{display:flex;align-items:center;gap:19px;color:#d7f985;font-size:31px;font-weight:700;letter-spacing:4px;line-height:43px}
+.mark{display:flex;gap:6px;align-items:center;transform:skew(-18deg);margin-left:4px}
+.mark i{display:block;width:10px;height:30px;background:#d7f985}.mark i:nth-child(2){height:47px}
+.tagline{font:normal 26px/1 Consolas,monospace;letter-spacing:4px;opacity:.66;display:inline-block;margin-left:18px}
+h1{font-family:Arial,"Segoe UI",sans-serif;font-size:143px;letter-spacing:-7.7px;margin:43px 0 0;font-weight:800;line-height:1.08}
+h2{margin:10px 0 0;display:flex;align-items:center;gap:31px;line-height:1.1;font-size:127px;letter-spacing:-5px;font-weight:800}
+h2 em{font-style:normal;color:#dafa83;font:800 215px/.99 Arial,sans-serif;letter-spacing:-13px;margin-left:-5px}
+.bottom{font-size:47px;font-weight:600;margin-top:50px;color:#e8f3dc;letter-spacing:2px;display:flex;align-items:center;gap:30px}.bottom i{height:8px;width:8px;border-radius:50%;background:#e1f397}
+.cover.sq{width:1080px;height:1080px}
+.sq .inner{left:75px;top:84px}.sq .light{width:1170px;right:-50px;top:503px;height:880px;transform:skewY(-10deg);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+.sq .sun{right:144px;top:168px;width:496px;height:496px;transform:skewY(10deg)}
+.sq .line{left:78%}.sq .veil{background:linear-gradient(180deg,#0c332f 0%,transparent 30%)}
+.sq h1{font-size:137px;margin-top:46px;letter-spacing:-7px}
+.sq h2{font-size:116px;margin-top:10px;gap:26px}.sq h2 em{font-size:197px}
+.sq .bottom{margin-top:34px;font-size:47px}
+.lg h2{gap:34px}.lg h2 em{font-size:212px}.lg.sq h2 em{font-size:184px}
+@media print{body{padding:0;gap:0}.cover{break-after:page}}
+</style></head><body>
+<script>
+for(const n of ['45','452'])for(const shape of ['wide','sq']){
+ const box=document.createElement('section');box.className='cover '+shape+(n==='452'?' lg':'');box.id=shape+n
+ box.innerHTML='<div class="light"><div class="sun"></div><div class="shadow"></div><div class="line"></div><div class="veil"></div></div><div class="inner"><div class="label"><span class="mark"><i></i><i></i><i></i></span>AI 工具笔记<span class="tagline">FIELD NOTES</span></div><h1>GPT-6.3 Astra</h1><h2><em>'+n+'</em>'+(n==='45'?'个精选案例':'个案例')+'</h2><div class="bottom">15 个领域<i></i>附中文提示词</div></div>'
+ document.body.append(box)
+}
+</script></body></html>

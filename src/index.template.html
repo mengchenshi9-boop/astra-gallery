@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra 案例馆 · @@TOTAL@@ 个 GPT-6.3 相关案例与中文提示词</title>
+<meta name="description" content="收录 @@TOTAL@@ 个 GPT-6.3 相关案例，其中 @@STRICT@@ 个明确标注 Astra 或来自官网。按 @@CATS@@ 个领域查找作者、原帖、演示、指令短摘和中文练习。">
+<style>
+:root{
+  --ink:#132826;--green:#146a57;--pea:#dafa83;--line:#d9ded6;--sub:#53665f;
+  --paper:#f6f7f1;--card:#ffffff;--accent:#0d2927;--warn:#8a5314;--warnbg:#fdf6ea;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer}
+button{border:0;background:none;padding:0}
+a{text-underline-offset:4px;color:var(--green)}
+button:hover,a:hover{filter:brightness(.9)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d68928;outline-offset:2px}
+main{width:min(1380px,92%);margin:auto}
+nav,.shelf,.op,.filters,.find,.navs,.meta,footer,.labels,.choice,.statRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;min-height:70px;padding:10px 0}
+nav strong{display:flex;gap:10px;align-items:center;font-size:16px;letter-spacing:1.2px}
+.logo{height:26px;display:flex;gap:3px;align-items:center;transform:skew(-18deg)}
+.logo i{display:block;width:6px;background:var(--green);height:17px;border-radius:1px}
+.logo i:nth-child(2){height:26px}
+.navs{gap:18px}
+.navs button,.navs a{font-size:14px;text-decoration:none;font-weight:600;color:#27443d}
+
+.hero{display:grid;grid-template-columns:1.08fr .92fr;background:var(--accent);color:#fff;border-radius:22px;overflow:hidden;gap:0}
+.heroLeft{padding:clamp(26px,3.6vw,54px);align-self:center}
+.topline{font:600 12px/1.5 Consolas,monospace;color:var(--pea);letter-spacing:1.6px}
+h1{font-size:clamp(30px,4vw,58px);line-height:1.15;margin:14px 0 6px;font-weight:700;letter-spacing:-1.2px}
+h1 em{font-style:normal;color:var(--pea)}
+h1 span{display:block;font-size:.58em;letter-spacing:0;margin-top:10px;color:#e7f2ee;font-weight:600}
+.heroLeft p{color:#c8dad4;max-width:520px;margin:16px 0 0;font-size:15px;line-height:1.8}
+.heroBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btnPrimary{background:var(--pea);color:#0f2e25;padding:10px 18px;font-size:14px;border-radius:99px;font-weight:700}
+.btnGhost{border:1px solid #487066;color:#e2f0eb;padding:9px 17px;font-size:14px;border-radius:99px;font-weight:600;text-decoration:none}
+
+.heroRight{background:radial-gradient(circle at 80% 20%,#1b5246,#0c2220 72%);padding:clamp(22px,3vw,42px);display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid #1e423c}
+.statGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.statCard{background:#12332f;border:1px solid #245049;border-radius:14px;padding:16px 18px}
+.statCard b{display:block;font-size:28px;line-height:1.2;color:var(--pea);font-family:Consolas,system-ui,sans-serif}
+.statCard span{font-size:13px;color:#cde0da}
+.heroNote{font-size:13px;color:#a9c4bc;line-height:1.7;background:#0a1f1d;border:1px solid #1c3f3a;border-radius:12px;padding:12px 15px}
+
+.shelf{justify-content:space-between;margin:28px 0 14px}
+.shelf h2{font-size:22px;margin:0}
+.shelf span{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.find{flex:1;justify-content:flex-end;gap:8px}
+.find input,.find select{border:1px solid #cdd8d3;background:#fff;border-radius:10px;height:40px;padding:0 12px;font-size:14px;min-width:0}
+.find input{width:min(320px,100%)}
+.filters{gap:8px;margin-bottom:16px}
+.filters button,.op a,.op button,.pill{border:1px solid #d4dbd5;border-radius:99px;background:#fff;color:#2c4840;font-size:13px;padding:6px 14px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.filters button[aria-pressed=true],.op button.hot,.op a.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button:hover{border-color:var(--green)}
+
+.choice{margin-bottom:18px;gap:10px}
+.choice button{border:1px solid #cad6d0;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.choice button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.choice button:disabled{opacity:.45;cursor:not-allowed}
+.choice small{color:var(--sub);font-size:12px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.case{display:flex;flex-direction:column;background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden;transition:box-shadow .18s,transform .18s}
+.case:hover{transform:translateY(-2px);box-shadow:0 8px 22px #13282614}
+.cardHead{padding:12px 16px;background:linear-gradient(135deg,#102c28,#1a483f);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cardHead.isBoom{background:linear-gradient(135deg,#143a2e,#1f6a52)}
+.cardId{font:700 13px/1 Consolas,monospace;background:#ffffff1f;padding:4px 8px;border-radius:6px;letter-spacing:.5px}
+.cardTags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tagPill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#ffffff24;color:#eef7f4}
+.tagPill.lime{background:var(--pea);color:#0f2e25}
+.tagPill.amber{background:#ffe39e;color:#4a3004}
+
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.labels{font-size:12px;color:var(--sub);gap:8px;margin-bottom:4px}
+.labels b{color:var(--green)}
+.info h3{margin:4px 0 8px;font-size:17px;line-height:1.45}
+.info h3 button{text-align:left;font-weight:700}
+.info p.desc{margin:0 0 12px;font-size:14px;color:#3d524c;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cardMeta{font-size:12px;color:var(--sub);margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #edf0ec}
+.cardActions{display:flex;gap:6px;flex-wrap:wrap}
+.cardActions a,.cardActions button{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid #d5ddd8;background:#f9fbf9;text-decoration:none;color:#1d3b34;font-weight:600}
+.cardActions button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pickBtn{width:32px;height:32px;border-radius:50%;border:1px solid #d5ddd8;display:grid;place-items:center;font-size:15px;color:#62756f;flex-shrink:0}
+.pickBtn[aria-pressed=true]{background:#fef4cf;border-color:#e2b93b;color:#a06a00}
+
+footer{justify-content:space-between;padding:26px 0 42px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);align-items:flex-start}
+footer p{margin:0 0 8px;max-width:780px;line-height:1.75}
+footer .top{text-decoration:none;font-weight:600;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:#fff}
+
+dialog{width:min(820px,94vw);max-height:90vh;border:0;border-radius:20px;padding:0;box-shadow:0 24px 60px #091a1855;overflow:auto;background:#fff}
+dialog::backdrop{background:#081917a6;backdrop-filter:blur(3px)}
+.close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:36px;height:36px;border-radius:50%;background:#f0f3ef;font-size:22px;line-height:1;z-index:5;color:var(--ink)}
+#view{padding:24px 28px 28px}
+.modalBadges{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-bottom:8px}
+.modalBadges b{color:var(--green)}
+#ctitle{margin:6px 0 6px;font-size:24px;line-height:1.35}
+.authorLine{margin:0 0 16px;font-size:13px;color:var(--sub)}
+.effectBox{background:#f4f8f6;border-left:4px solid var(--green);padding:14px 16px;border-radius:0 12px 12px 0;margin:0 0 16px;font-size:15px;line-height:1.75}
+.tipBox{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:10px;font-size:13px;margin:12px 0}
+.givenBox{margin:14px 0;font-size:14px;line-height:1.75;color:#273d37}
+.givenBox b{display:inline-block;margin-right:8px;background:#e7f2ee;color:var(--green);padding:1px 8px;border-radius:6px;font-size:12px}
+.quoteBox{background:#f7f8f6;border:1px solid #e1e6e1;border-radius:10px;padding:12px 14px;font-size:13px;color:#354a44;margin:10px 0;line-height:1.7}
+.promptBox{background:#0f2623;color:#e8f3ef;border-radius:14px;padding:16px 18px;margin:16px 0}
+.promptBox b{display:block;font-size:12px;color:var(--pea);margin-bottom:6px;letter-spacing:.5px}
+.promptBox p{margin:0;font-size:14px;line-height:1.75;white-space:pre-wrap}
+.limitNote{font-size:13px;color:var(--sub);background:#f7f7f5;padding:10px 14px;border-radius:10px;margin:12px 0}
+.turn{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid #e9ede8;font-size:13px;color:var(--sub)}
+.turn button{border:1px solid #d4dbd5;border-radius:99px;padding:6px 14px;background:#fff;font-weight:600}
+#notice{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#132826;color:#fff;padding:8px 18px;border-radius:99px;font-size:13px;z-index:20}
+.empty{grid-column:1/-1;text-align:center;padding:54px 16px;color:var(--sub);background:#fff;border-radius:16px;border:1px dashed var(--line)}
+
+@media (max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}#view{padding:20px 18px 24px}.statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cardMeta,.givenBox,.quoteBox,.authorLine,.promptBox{overflow-wrap:anywhere}
+.authorLine a,.givenBox a{color:#226454;text-underline-offset:3px}.op a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){.navs{gap:10px 15px}.navs a,.navs button{font-size:13px}.find{width:100%}.find>*{max-width:100%;min-width:0}.statCard{padding:14px}.statCard span{display:block}}
+</style>
+</head>
+<body>
+<main id="top">
+<nav>
+  <strong><span class="logo"><i></i><i></i><i></i></span>Astra 案例馆</strong>
+  <div class="navs">
+    <button type="button" id="navBoom8">推荐 8 例</button>
+    <button type="button" id="navTry">在线试玩与源码</button>
+    <button type="button" id="navAll">全部@@TOTAL@@例</button>
+    <a href="https://github.com/mengchenshi9-boop/astra-gallery/tree/main/articles">读文章 ↗</a>
+    <a href="https://github.com/mengchenshi9-boop/astra-gallery">GitHub ↗</a>
+    <a href="#about">版权与说明</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="heroLeft">
+    <div class="topline">OPEN SOURCE DIRECTORY &nbsp;/&nbsp; @@TOTAL@@ CASES</div>
+    <h1>GPT-6.3 Astra<span><em>@@TOTAL@@</em>个公开案例，<em>@@CATS@@</em>个领域一站速查</span></h1>
+    <p>先看演示，再找作者说过的话。每个案例都有原帖、建议观看区间和一条另写的中文练习。想自己试试，可以从桌上的百叶窗、试卷或一只会鼓起来的河豚开始。</p>
+    <div class="heroBtns">
+      <button type="button" class="btnPrimary" id="btnBoom8">先看推荐 8 例 ↓</button>
+      <button type="button" class="btnGhost" id="btnTop45">浏览首选 45 例</button>
+      <button type="button" class="btnGhost" id="btnTry">浏览体验与源码</button>
+    </div>
+  </div>
+  <div class="heroRight">
+    <div class="statGrid">
+      <div class="statCard"><b>@@TOTAL@@</b><span>公开演示案例</span></div>
+      <div class="statCard"><b>@@CATS@@</b><span>应用领域</span></div>
+      <div class="statCard"><b>@@TRY@@</b><span>附体验或源码链接</span></div>
+      <div class="statCard"><b>@@DIRECT@@</b><span>附指令原文或片中指令</span></div>
+    </div>
+    <div class="heroNote">@@STRICT@@ 例明确标注 Astra 或来自官网，另 @@OTHER@@ 例只写版本号或简写。视频在原发布平台播放，部分页面可能需要登录。中文练习由编辑另写，未逐条运行。</div>
+  </div>
+</section>
+
+<section class="shelf">
+  <h2>案例检索<span id="count" aria-live="polite"></span></h2>
+  <div class="find">
+    <input type="search" placeholder="搜编号、作者、关键词或领域" id="q" aria-label="搜索案例">
+    <select id="filter" aria-label="筛选条件">
+      <option value="">全部 @@TOTAL@@ 条</option>
+      <option value="boom8">推荐 8 例</option>
+      <option value="star">精选 45 条</option>
+      <option value="try">附在线体验或源码（@@TRY@@）</option>
+      <option value="strict">明确标注 Astra 或官网（@@STRICT@@）</option>
+      <option value="other">仅版本号或简写（@@OTHER@@）</option>
+      <option value="public">全部原文短摘（@@QUOTES@@）</option>
+      <option value="direct">指令原文或片中指令（@@DIRECT@@）</option>
+      <option value="extra">另有同项目附片（@@RELATED@@ 例）</option>
+      <option value="bili">来自哔哩哔哩</option>
+    </select>
+  </div>
+</section>
+
+<div class="filters" id="cats"></div>
+<div class="choice">
+  <button type="button" id="toggleList">我的收藏单 0</button>
+  <button type="button" id="exportList" disabled>导出 Markdown 清单 ↓</button>
+  <small id="saveTip"></small>
+</div>
+
+<section id="grid" class="grid"></section>
+
+<footer id="about">
+  <div>
+    <p><b>采集口径与免责声明</b>　本站收录的 @@TOTAL@@ 条信息均整理自 X、哔哩哔哩及 OpenAI 官方公开演示，已明确区分原作者公开披露与编辑补写的中文复现参考词。整理者未逐条重跑项目，耗时、成本、代码效果与精度以原作者说明为准。涉及工业下料、工程施工、财务核对或用火等高风险场景请务必人工核验。</p>
+    <p><b>版权与开源范围</b>　本站代码与自编内容按 MIT 许可开放。第三方演示、原文短摘及外链项目保留各自权利，转载前请核实授权。<a href="https://github.com/mengchenshi9-boop/astra-gallery/blob/main/NOTICE.md">查看许可范围</a>。</p>
+  </div>
+  <a class="top" href="#top">回到顶部 ↑</a>
+</footer>
+</main>
+
+<dialog id="box" aria-labelledby="ctitle">
+  <button class="close" id="close" aria-label="关闭">×</button>
+  <article id="view"></article>
+  <div id="notice" role="status" hidden></div>
+</dialog>
+
+<script id="cases" type="application/json">@@CASES@@</script>
+<script>
+const $=s=>document.getElementById(s);
+const data=JSON.parse($('cases').textContent);
+const enc=s=>String(s==null?'':s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const gotoLink=(label,url,cls='')=>url?'<a class="'+cls+'" target="_blank" rel="noreferrer noopener" href="'+enc(url)+'">'+enc(label)+' ↗</a>':'';
+const storageKey='gpt63-astra-open-picks-v1';
+let cat='全部',shown=data,active=null,timer=null,onlyPicked=false,saveOK=true;
+let picked=new Set();
+try{
+  const ids=JSON.parse(localStorage.getItem(storageKey)||'[]');
+  for(const id of ids)if(data.some(i=>i.key===id))picked.add(id);
+}catch{saveOK=false;}
+
+function writePick(){
+  try{localStorage.setItem(storageKey,JSON.stringify(Array.from(picked)));saveOK=true;}catch{saveOK=false;}
+  syncPick();
+}
+function syncPick(){
+  $('toggleList').textContent=(onlyPicked?'查看全部':'我的收藏单')+' '+picked.size;
+  $('toggleList').setAttribute('aria-pressed',String(onlyPicked));
+  $('exportList').disabled=!picked.size;
+  document.querySelectorAll('[data-pick]').forEach(el=>{
+    const yes=picked.has(el.dataset.pick);
+    el.setAttribute('aria-pressed',String(yes));
+    el.textContent=el.id==='addPick'?(yes?'已收藏 ✓':'加入收藏单'):(yes?'★':'☆');
+  });
+  $('saveTip').textContent=saveOK?'收藏单保存在当前浏览器，可导出含原帖和中文练习的 Markdown。':'当前浏览器无法持久保存收藏单，离开前可先导出。';
+}
+function flipPick(k){
+  if(picked.has(k))picked.delete(k);else picked.add(k);
+  writePick();
+  if(onlyPicked)refresh();
+}
+
+$('toggleList').onclick=()=>{onlyPicked=!onlyPicked;cat='全部';$('filter').value='';$('q').value='';refresh();};
+$('exportList').onclick=()=>{
+  const list=Array.from(picked,k=>data.find(i=>i.key===k)).filter(Boolean);
+  if(!list.length)return;
+  const clean=s=>String(s||'').replace(/\r?\n/g,' ');
+  let md='# Astra 案例馆 我的收藏单（'+list.length+'例）\r\n\r\n> 视频与原文归各自权利人所有。中文练习由编辑另写，未逐条运行。\r\n';
+  for(const i of list){
+    md+='\r\n## #'+i.id+' '+clean(i.title)+'\r\n\r\n';
+    md+='- 领域：'+i.cat+' ｜ 作者：'+clean(i.by)+'（'+i.platform+'，'+i.date+'）\r\n';
+    md+='- 原帖链接：'+i.url+'\r\n';
+    md+='- 模型标注：'+i.evidence+' ｜ 建议观看：'+i.cue+'\r\n';
+    if(i.source!==i.url)md+='- 指令或说明出处：'+i.source+'\r\n';
+    for(const clip of i.supplements)md+='- 附片 '+clip.title+' · '+clip.by+' '+clip.url+'\r\n';
+    if(i.extras&&i.extras.length){
+      for(const [t,u] of i.extras)md+='- '+clean(t)+'：'+u+'\r\n';
+    }
+    md+='- 画面效果：'+clean(i.effect)+'\r\n';
+    if(i.given)md+='- '+i.tier+'：'+clean(i.given)+'\r\n';
+    if(i.quote&&i.quote!==i.given)md+='- '+i.quote_label+'：'+clean(i.quote)+'\r\n';
+    if(i.prompt)md+='- 中文复现参考词：'+clean(i.prompt)+'\r\n';
+    if(i.limit)md+='- 注意事项：'+clean(i.limit)+'\r\n';
+  }
+  const blob=new Blob(['\uFEFF'+md],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Astra案例馆_收藏单_'+list.length+'例.md';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+};
+
+const categories=['全部',...new Set(data.map(x=>x.cat))];
+$('cats').innerHTML=categories.map(c=>'<button type="button" data-cat="'+c+'">'+c+'</button>').join('');
+$('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;onlyPicked=false;refresh();}};
+$('q').oninput=$('filter').onchange=()=>{onlyPicked=false;refresh();};
+
+function jumpFilter(val){
+  onlyPicked=false;cat='全部';$('q').value='';$('filter').value=val;refresh();
+  document.querySelector('.shelf').scrollIntoView({behavior:'smooth'});
+}
+$('btnBoom8').onclick=$('navBoom8').onclick=()=>jumpFilter('boom8');
+$('btnTop45').onclick=()=>jumpFilter('star');
+$('btnTry').onclick=$('navTry').onclick=()=>jumpFilter('try');
+$('navAll').onclick=()=>jumpFilter('');
+
+function refresh(){
+  const query=$('q').value.trim().toLowerCase();
+  const terms=query?query.split(/\s+/):[];
+  const f=$('filter').value;
+  const numQuery=/^#?\d{1,3}$/.test(query)?Number(query.replace('#','')):null;
+
+  shown=data.filter(i=>{
+    if(onlyPicked&&!picked.has(i.key))return false;
+    if(cat!=='全部'&&i.cat!==cat)return false;
+    if(f){
+      const explicit=['明写 Astra','官网演示'].includes(i.evidence);
+      const map={
+        strict:explicit,other:!explicit,extra:i.supplements.length>0,
+        boom8:i.boom8,
+        star:i.star,
+        try:i.hasTry,
+        public:Boolean(i.quote),
+        direct:['指令原文短摘','片中指令短摘'].includes(i.quote_label),
+        bili:i.platform==='哔哩哔哩'
+      };
+      if(!map[f])return false;
+    }
+    if(terms.length){
+      if(query.startsWith('#')&&numQuery!==null)return Number(i.id)===numQuery;
+      if(numQuery!==null&&Number(i.id)===numQuery)return true;
+      const hay=(i.id+' '+i.title+' '+i.cat+' '+i.by+' '+i.effect+' '+i.given+' '+i.quote+' '+i.prompt).toLowerCase();
+      if(!terms.every(t=>hay.includes(t)))return false;
+    }
+    return true;
+  });
+
+  if(f==='boom8'){
+    shown.sort((a,b)=>a.pickOrder-b.pickOrder);
+  }
+
+  $('count').textContent='当前显示 '+shown.length+' / '+data.length+' 条';
+  $('cats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===cat)));
+
+  if(!shown.length){
+    $('grid').innerHTML='<div class="empty">没有找到匹配的案例，换个关键词或点上方「全部@@TOTAL@@例」试试。</div>';
+    syncPick();
+    return;
+  }
+
+  $('grid').innerHTML=shown.map(i=>{
+    const tryLink=i.extras[i.tryIndex];
+    const badges=(i.boom8?'<span class="tagPill lime">推荐 8 例</span>':'')+
+      (tryLink?'<span class="tagPill amber">可体验/源码</span>':(i.star?'<span class="tagPill">精选</span>':''));
+    return '<article class="case">'+
+      '<div class="cardHead'+(i.boom8?' isBoom':'')+'"><span class="cardId">#'+enc(i.id)+'</span><div class="cardTags">'+badges+'</div></div>'+
+      '<div class="info">'+
+        '<div class="labels"><b>'+enc(i.cat)+'</b><span>·</span><span>'+enc(i.platform)+'</span><span>·</span><span>'+enc(i.tier)+'</span></div>'+
+        '<h3><button type="button" data-open="'+enc(i.id)+'">'+enc(i.title)+'</button></h3>'+
+        '<p class="desc">'+enc(i.effect)+'</p>'+
+        '<div class="cardMeta">'+enc(i.by)+' · '+enc(i.date)+(['明写 Astra','官网演示'].includes(i.evidence)?'':' · '+enc(i.evidence))+'</div>'+
+        '<div class="cardFoot">'+
+          '<div class="cardActions">'+
+            '<button type="button" class="primary" data-open="'+enc(i.id)+'">看详情与复现词</button>'+
+            gotoLink('原帖',i.url)+
+            (tryLink?gotoLink(tryLink[0].includes('源码')?'源码':'体验',tryLink[1]):'')+
+          '</div>'+
+          '<button type="button" class="pickBtn" data-pick="'+enc(i.key)+'" aria-label="收藏">☆</button>'+
+        '</div>'+
+      '</div>'+
+    '</article>';
+  }).join('');
+  syncPick();
+}
+
+$('grid').onclick=e=>{
+  const openBtn=e.target.closest('[data-open]');
+  if(openBtn){
+    const item=data.find(x=>x.id===openBtn.dataset.open);
+    if(item)openCase(item);
+    return;
+  }
+  const pickBtn=e.target.closest('[data-pick]');
+  if(pickBtn)flipPick(pickBtn.dataset.pick);
+};
+
+function openCase(i){
+  active=i;
+  const list=shown.includes(i)?shown:data;
+  const idx=list.indexOf(i);
+  const srcLabel=i.platform==='哔哩哔哩'?'去B站看原视频':'前往原帖看演示';
+  const clips=i.supplements.map(c=>gotoLink('附片 · '+c.title+' / '+c.by,c.url)).join('');
+  const extrasHtml=(i.extras||[]).map(x=>gotoLink(x[0],x[1])).join('');
+  $('view').innerHTML=
+    '<div class="modalBadges"><b>'+enc(i.cat)+'</b><span>·</span><span>#'+enc(i.id)+'</span><span>·</span><span>'+enc(i.platform)+'</span><span>·</span><span>'+enc(i.evidence)+'</span>'+(i.boom8?'<span>·</span><b>推荐 8 例</b>':'')+'</div>'+
+    '<h2 id="ctitle">'+enc(i.title)+'</h2>'+
+    '<p class="authorLine">作者或发布者 '+gotoLink(i.by,i.profile)+'　·　'+enc(i.date)+'　·　建议看 '+enc(i.cue)+'</p>'+
+    '<div class="effectBox">'+enc(i.effect)+'</div>'+
+    '<div class="op">'+gotoLink(srcLabel,i.url,'hot')+extrasHtml+clips+'</div>'+
+    (i.tip?'<div class="tipBox"><b>首选看点：</b>'+enc(i.tip)+'</div>':'')+
+    '<div class="givenBox"><b>'+enc(i.tier)+(i.quote===i.given?' · '+enc(i.quote_label):'')+'</b>'+enc(i.given)+'<br>'+gotoLink(i.source_hint,i.source)+'</div>'+
+    (i.quote&&i.quote!==i.given?'<div class="quoteBox"><b>'+enc(i.quote_label||'原文摘录')+'：</b>'+enc(i.quote)+'</div>':'')+
+    (i.prompt?'<div class="promptBox"><b>中文复现参考词（整理者补写，未逐条重跑）</b><p>'+enc(i.prompt)+'</p></div>':'')+
+    (i.limit?'<div class="limitNote"><b>边界与提醒：</b>'+enc(i.limit)+'</div>':'')+
+    '<div class="op" style="margin-top:14px">'+
+      (i.prompt?'<button type="button" class="hot" id="copyPrompt">复制复现参考词</button>':'')+
+      '<button type="button" id="copyCredit">复制署名与原帖</button>'+
+      '<button type="button" id="addPick" data-pick="'+enc(i.key)+'">加入收藏单</button>'+
+    '</div>'+
+    '<div class="turn"><button type="button" id="prevBtn">← 上一条</button><span>'+(idx+1)+' / '+list.length+'</span><button type="button" id="nextBtn">下一条 →</button></div>';
+
+  syncPick();
+  $('addPick').onclick=()=>flipPick(i.key);
+  if($('copyPrompt'))$('copyPrompt').onclick=()=>copyText(i.prompt);
+  if($('copyCredit'))$('copyCredit').onclick=()=>copyText('作品展示｜'+i.by+'（'+i.platform+'）\n'+i.url);
+  $('prevBtn').onclick=()=>openCase(list[(idx-1+list.length)%list.length]);
+  $('nextBtn').onclick=()=>openCase(list[(idx+1)%list.length]);
+
+  if(!$('box').open)$('box').showModal();
+  $('box').scrollTop=0;
+  $('notice').hidden=true;
+  history.replaceState(null,'','#case-'+i.id);
+}
+
+async function copyText(str){
+  let ok=false;
+  try{await navigator.clipboard.writeText(str);ok=true;}catch{}
+  if(!ok){
+    const t=document.createElement('textarea');t.value=str;t.style.position='fixed';t.style.opacity='0';
+    $('box').appendChild(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();
+  }
+  clearTimeout(timer);
+  $('notice').textContent=ok?'已复制到剪贴板':'请手动选中复制';
+  $('notice').hidden=false;
+  timer=setTimeout(()=>$('notice').hidden=true,1700);
+}
+
+$('close').onclick=()=>$('box').close();
+$('box').addEventListener('close',()=>{active=null;history.replaceState(null,'',location.href.split('#')[0]);});
+$('box').addEventListener('click',e=>{if(e.target===$('box'))$('box').close();});
+addEventListener('keydown',e=>{
+  if(!$('box').open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'){e.preventDefault();$('nextBtn').click();}
+  if(e.key==='ArrowLeft'){e.preventDefault();$('prevBtn').click();}
+});
+
+refresh();
+const hashMatch=location.hash.match(/^#case-(\d+)$/);
+if(hashMatch){
+  const hit=data.find(x=>x.id===hashMatch[1]);
+  if(hit)openCase(hit);
+}
+</script>
+</body>
+</html>
