@@ -119,6 +119,43 @@ dialog::backdrop{background:#081917a6;backdrop-filter:blur(3px)}
 .cardMeta,.givenBox,.quoteBox,.authorLine,.promptBox{overflow-wrap:anywhere}
 .authorLine a,.givenBox a{color:#226454;text-underline-offset:3px}.op a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:640px){.navs{gap:10px 15px}.navs a,.navs button{font-size:13px}.find{width:100%}.find>*{max-width:100%;min-width:0}.statCard{padding:14px}.statCard span{display:block}}
+.filmPanel{margin:0 0 16px;border:1px solid #d7e3dd;border-radius:14px;background:#f2f7f4;overflow:hidden}
+.filmStart,.filmHead,.filmTools,.filmTabs{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.filmStart{width:100%;text-align:left;padding:12px 16px;color:#164d3e}
+.filmStart:hover{background:#e5f2ea;filter:none}
+.filmStart small{color:#43655a}
+.playIcon{font:14px/34px Arial;text-align:center;width:34px;background:var(--ink);color:var(--pea);border-radius:50%;padding-left:2px}
+.filmHead{background:#11352f;padding:10px 14px;color:#fff;font-size:13px}
+.filmHead b span{color:var(--pea);margin-right:3px;font:12px Arial}
+.filmHead>span{flex:1 1 130px;color:#d9ebe3;line-height:1.55}
+.filmHead .fold{padding:4px 10px;border:1px solid #66847e;border-radius:16px;font-size:12px}
+.filmTabs{padding:10px 12px;gap:7px;font-size:13px}
+.filmTabs button{border:1px solid #c1d4c9;border-radius:16px;padding:3px 11px;background:#fff}
+.filmTabs button[aria-pressed=true]{background:#dafa83;border-color:#acc66b;color:#0d3328;font-weight:bold}
+.filmStage{position:relative;background:white;clear:both}
+.filmStage[hidden]{display:none}
+.biliStage{width:100%;min-width:0;aspect-ratio:16/9;background:#0b1a19;min-height:186px;max-height:62dvh}
+.biliStage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xStage{min-height:90px;overflow:auto}
+.xHost{width:100%;max-width:550px;margin:0 auto}
+.xHost .twitter-tweet,.xHost iframe{min-width:0!important;max-width:100%!important}
+.filmTools{padding:9px 14px;font-size:12px;gap:6px 12px;color:#425e53;line-height:1.55;border-top:1px solid #dde6e1}
+.filmTools span{flex:1 1 168px}
+.filmTools a,.filmTools button{color:#155748;font-size:13px;font-weight:600}
+.filmTools a{white-space:nowrap}
+.filmWarning,.filmError{background:#fff0cd;color:#744215}
+.filmWarning{padding:10px 15px;margin:0;font-size:13px}
+.cardActions button.videoLink{display:inline-flex;align-items:center;gap:6px}
+.videoLink span{color:var(--pea);font:10px Arial}
+@media(max-width:640px){
+  .filmPanel{margin-left:-9px;margin-right:-9px}
+  .filmHead{padding:10px;gap:6px 8px}
+  .filmHead>span{font-size:12px;flex-basis:110px}
+  .filmStart{gap:4px 9px}.filmStart small{flex-basis:100%}
+  .filmTools{padding:8px 10px}.filmTools>span{flex-basis:100%}
+  .cardActions a,.cardActions button{padding:6px 9px}
+  #ctitle{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -139,9 +176,9 @@ dialog::backdrop{background:#081917a6;backdrop-filter:blur(3px)}
   <div class="heroLeft">
     <div class="topline">OPEN SOURCE DIRECTORY &nbsp;/&nbsp; 452 CASES</div>
     <h1>GPT-6.3 Astra<span><em>452</em>个公开案例，<em>15</em>个领域一站速查</span></h1>
-    <p>先看演示，再找作者说过的话。每个案例都有原帖、建议观看区间和一条另写的中文练习。想自己试试，可以从桌上的百叶窗、试卷或一只会鼓起来的河豚开始。</p>
+    <p>点「看效果」直接看视频，往下读就能找到提示词。每条都附有作者、原帖、建议观看区间和一条中文练习。</p>
     <div class="heroBtns">
-      <button type="button" class="btnPrimary" id="btnBoom8">先看推荐 8 例 ↓</button>
+      <button type="button" class="btnPrimary" id="btnBoom8"><span aria-hidden="true">▶</span> 看推荐 8 例</button>
       <button type="button" class="btnGhost" id="btnTop45">浏览首选 45 例</button>
       <button type="button" class="btnGhost" id="btnTry">浏览体验与源码</button>
     </div>
@@ -153,7 +190,7 @@ dialog::backdrop{background:#081917a6;backdrop-filter:blur(3px)}
       <div class="statCard"><b>41</b><span>附体验或源码链接</span></div>
       <div class="statCard"><b>119</b><span>附指令原文或片中指令</span></div>
     </div>
-    <div class="heroNote">432 例明确标注 Astra 或来自官网，另 20 例只写版本号或简写。视频在原发布平台播放，部分页面可能需要登录。中文练习由编辑另写，未逐条运行。</div>
+    <div class="heroNote">432 例明确标注 Astra 或来自官网，另 20 例只写版本号或简写。视频由 X 或 B 站提供，部分需登录或到原帖观看。中文练习由编辑另写，未逐条运行。</div>
   </div>
 </section>
 
@@ -172,6 +209,7 @@ dialog::backdrop{background:#081917a6;backdrop-filter:blur(3px)}
       <option value="direct">指令原文或片中指令（119）</option>
       <option value="extra">另有同项目附片（7 例）</option>
       <option value="bili">来自哔哩哔哩</option>
+      <option value="x">来自 X</option>
     </select>
   </div>
 </section>
@@ -274,10 +312,192 @@ function jumpFilter(val){
   onlyPicked=false;cat='全部';$('q').value='';$('filter').value=val;refresh();
   document.querySelector('.shelf').scrollIntoView({behavior:'smooth'});
 }
-$('btnBoom8').onclick=$('navBoom8').onclick=()=>jumpFilter('boom8');
+$('navBoom8').onclick=()=>jumpFilter('boom8');
+$('btnBoom8').onclick=()=>{
+  jumpFilter('boom8');
+  if(shown.length)openCase(shown[0],true);
+};
 $('btnTop45').onclick=()=>jumpFilter('star');
 $('btnTry').onclick=$('navTry').onclick=()=>jumpFilter('try');
 $('navAll').onclick=()=>jumpFilter('');
+
+// One explicitly requested platform embed at a time. Never fetch a media file here.
+function embedSource(url, label, start=0) {
+  const x=/^https:\/\/x\.com\/\w+\/status\/(\d+)(?:\/video\/(\d+))?\/?$/.exec(url);
+  if(x) return {kind:'x', platform:'X', id:x[1], part:Number(x[2]||1), label, url};
+  const b=/^https:\/\/www\.bilibili\.com\/video\/(BV[A-Za-z0-9]+)\/?$/.exec(url);
+  if(b) return {kind:'bili', platform:'哔哩哔哩', id:b[1], start:Math.floor(start), label, url};
+  return null;
+}
+
+function videoSources(item) {
+  const main=embedSource(item.url,'主片',item.start);
+  const sources=main ? [main] : [];
+  function add(url,label) {
+    const s=embedSource(url,label);
+    if(s&&!sources.some(old=>old.kind===s.kind&&old.id===s.id))sources.push(s);
+  }
+  // The OpenAI page links to a public recording and an official X version.
+  for(const [label,url] of item.extras) {
+    if(item.platform==='OpenAI 官网'||label==='B 站同作'||label==='完整宣传片'||label==='作者的 6.2 对照') add(url,label);
+  }
+  for(const clip of item.supplements)add(clip.url,clip.title);
+  return sources;
+}
+
+const postsWithClips=new Set();
+for(const i of data) {
+  for(const url of [i.url,...i.supplements.map(s=>s.url)]) {
+    const s=embedSource(url,'');
+    if(s?.part>1)postsWithClips.add(s.id);
+  }
+}
+
+let widgetsReady;
+function loadXWidgets(){
+  if(window.twttr?.widgets?.createTweet)return Promise.resolve(window.twttr.widgets);
+  if(widgetsReady)return widgetsReady;
+  widgetsReady=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://platform.x.com/widgets.js';
+    const timeout=setTimeout(fail,15000);
+    function fail(){
+      clearTimeout(timeout);
+      script.remove();
+      widgetsReady=null;
+      reject(new Error('X embed script unavailable'));
+    }
+    script.onerror=fail;
+    script.onload=()=>{
+      if(!window.twttr?.widgets?.createTweet){fail();return;}
+      clearTimeout(timeout);
+      resolve(window.twttr.widgets);
+    };
+    document.head.append(script);
+  });
+  return widgetsReady;
+}
+
+let watching=false;
+let cancelPlayer=()=>{};
+function stopPlayer(){
+  cancelPlayer();
+  cancelPlayer=()=>{};
+  watching=false;
+}
+
+// Keep the offline edition isolated from third-party scripts, including its local filenames.
+function attachPlayer(item, expand){
+  if(item.local)return;
+  const sources=videoSources(item);
+  if(!sources.length)return;
+  const panel=document.createElement('section');
+  panel.className='filmPanel';
+  panel.setAttribute('aria-label','观看演示');
+  $('view').querySelector('.authorLine').after(panel);
+  function setMode(playing){
+    watching=playing;
+    history.replaceState(null,'',(playing?'#watch-':'#case-')+item.id);
+  }
+  function collapse(){
+    stopPlayer();
+    setMode(false);
+    const first=sources[0];
+    const title=first.platform+(item.platform==='OpenAI 官网'?' · Alex 录屏':'');
+    panel.innerHTML='<button type="button" class="filmStart"><span class="playIcon" aria-hidden="true">▶</span>'+
+      '<strong>看视频效果</strong><small>'+enc(title)+' · 点击加载原平台播放器</small></button>';
+    panel.querySelector('button').onclick=()=>show(0);
+  }
+  function show(index,fromStart=false){
+    stopPlayer();
+    setMode(true);
+    const src=sources[index];
+    const isBili=src.kind==='bili';
+    const multiple=postsWithClips.has(src.id);
+    const detail=multiple?'同帖多段，请选第 '+src.part+' 段。若只显示首段，点「分段原帖」。':
+      (index===0?'建议看 '+item.cue:'当前为同项目的另一段演示');
+    const warning=item.id==='297'?'片尾有突然惊吓，建议看到 00:39 暂停。播放器不会自动停在这里。':'';
+    const tabs=sources.length>1?sources.map((s,k)=>
+      '<button type="button" data-source="'+k+'" aria-pressed="'+(index===k)+'">'+enc(s.label)+'</button>').join(''):'';
+    panel.innerHTML='<div class="filmHead"><b><span aria-hidden="true">▶</span> '+src.platform+
+      '</b><span>'+enc(detail)+'</span><button type="button" class="fold">收起视频</button></div>'+
+      (tabs?'<div class="filmTabs">'+tabs+'</div>':'')+
+      (warning?'<p class="filmWarning">'+enc(warning)+'</p>':'')+
+      '<div class="filmStage '+(isBili?'biliStage':'xStage')+'"></div>'+
+      '<div class="filmTools"><span role="status">正在连接'+src.platform+'…</span>'+
+      (isBili&&src.start>0?'<button type="button" class="seek">'+(fromStart?'跳到看点':'从头看')+'</button>':'')+
+      '<button type="button" class="retry">重新加载</button>'+
+      gotoLink(multiple?'分段原帖':'打开原帖',src.url)+'</div>';
+    const stage=panel.querySelector('.filmStage');
+    const status=panel.querySelector('[role="status"]');
+    const controls=panel.querySelector('.filmTools');
+    const fold=panel.querySelector('.fold');
+    fold.onclick=()=>{collapse();panel.querySelector('button').focus({preventScroll:true});};
+    for(const button of panel.querySelectorAll('[data-source]')){
+      button.onclick=()=>show(Number(button.dataset.source));
+    }
+    panel.querySelector('.retry').onclick=()=>show(index,fromStart);
+    if(panel.querySelector('.seek'))panel.querySelector('.seek').onclick=()=>show(index,!fromStart);
+
+    let disposed=false;
+    const slow=setTimeout(()=>{
+      if(!disposed)status.textContent='加载较慢，可重试或打开原帖。';
+    },9000);
+    const giveUp=setTimeout(failed,25000);
+    function finish(){
+      clearTimeout(slow);
+      clearTimeout(giveUp);
+    }
+    cancelPlayer=()=>{
+      disposed=true;
+      finish();
+      stage.replaceChildren();
+    };
+    function failed(){
+      if(disposed)return;
+      cancelPlayer();
+      stage.hidden=true;
+      controls.classList.add('filmError');
+      status.textContent=src.platform+' 播放器未能加载，请重试或打开原帖。';
+    }
+    function ready(){
+      if(disposed)return;
+      finish();
+      status.textContent='如无法播放，请打开原帖。';
+    }
+    if(isBili){
+      const frame=document.createElement('iframe');
+      frame.title='哔哩哔哩 · '+item.title;
+      frame.allowFullscreen=true;
+      frame.allow='fullscreen; picture-in-picture';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.onload=ready;
+      frame.onerror=failed;
+      const query=new URLSearchParams({bvid:src.id,p:1,poster:1,autoplay:0,danmaku:0,t:fromStart?0:src.start});
+      frame.src='https://player.bilibili.com/player.html?'+query;
+      stage.append(frame);
+    }else{
+      // Let X render the complete post, attribution and native playback controls.
+      const host=document.createElement('div');
+      host.className='xHost';
+      stage.append(host);
+      loadXWidgets().then(widgets=>{
+        if(disposed)return;
+        return widgets.createTweet(src.id,host,{
+          conversation:'none',dnt:true,lang:'zh-cn',align:'center',theme:'light',
+          width:Math.max(250,Math.min(550,Math.floor(stage.clientWidth)-2))
+        });
+      }).then(rendered=>{
+        if(disposed)return;
+        if(!rendered||!host.querySelector('iframe')){failed();return;}
+        ready();
+      }).catch(failed);
+    }
+  }
+  if(expand)show(0);else collapse();
+}
+
 
 function refresh(){
   const query=$('q').value.trim().toLowerCase();
@@ -297,7 +517,7 @@ function refresh(){
         try:i.hasTry,
         public:Boolean(i.quote),
         direct:['指令原文短摘','片中指令短摘'].includes(i.quote_label),
-        bili:i.platform==='哔哩哔哩'
+        x:i.platform==='X',bili:i.platform==='哔哩哔哩'
       };
       if(!map[f])return false;
     }
@@ -325,6 +545,7 @@ function refresh(){
 
   $('grid').innerHTML=shown.map(i=>{
     const tryLink=i.extras[i.tryIndex];
+    const canWatch=i.local?Boolean(i.local.video):Boolean(videoSources(i).length);
     const badges=(i.boom8?'<span class="tagPill lime">推荐 8 例</span>':'')+
       (tryLink?'<span class="tagPill amber">可体验/源码</span>':(i.star?'<span class="tagPill">精选</span>':''));
     return '<article class="case">'+
@@ -336,7 +557,8 @@ function refresh(){
         '<div class="cardMeta">'+enc(i.by)+' · '+enc(i.date)+(['明写 Astra','官网演示'].includes(i.evidence)?'':' · '+enc(i.evidence))+'</div>'+
         '<div class="cardFoot">'+
           '<div class="cardActions">'+
-            '<button type="button" class="primary" data-open="'+enc(i.id)+'">看详情与复现词</button>'+
+            (canWatch?'<button type="button" class="primary videoLink" data-open="'+enc(i.id)+'" data-watch><span aria-hidden="true">▶</span>看效果</button>':'')+
+            '<button type="button" data-open="'+enc(i.id)+'">提示词</button>'+
             gotoLink('原帖',i.url)+
             (tryLink?gotoLink(tryLink[0].includes('源码')?'源码':'体验',tryLink[1]):'')+
           '</div>'+
@@ -352,14 +574,15 @@ $('grid').onclick=e=>{
   const openBtn=e.target.closest('[data-open]');
   if(openBtn){
     const item=data.find(x=>x.id===openBtn.dataset.open);
-    if(item)openCase(item);
+    if(item)openCase(item,openBtn.hasAttribute('data-watch'));
     return;
   }
   const pickBtn=e.target.closest('[data-pick]');
   if(pickBtn)flipPick(pickBtn.dataset.pick);
 };
 
-function openCase(i){
+function openCase(i,play=false){
+  stopPlayer();
   active=i;
   const list=shown.includes(i)?shown:data;
   const idx=list.indexOf(i);
@@ -388,13 +611,14 @@ function openCase(i){
   $('addPick').onclick=()=>flipPick(i.key);
   if($('copyPrompt'))$('copyPrompt').onclick=()=>copyText(i.prompt);
   if($('copyCredit'))$('copyCredit').onclick=()=>copyText('作品展示｜'+i.by+'（'+i.platform+'）\n'+i.url);
-  $('prevBtn').onclick=()=>openCase(list[(idx-1+list.length)%list.length]);
-  $('nextBtn').onclick=()=>openCase(list[(idx+1)%list.length]);
+  $('prevBtn').onclick=()=>openCase(list[(idx-1+list.length)%list.length],watching);
+  $('nextBtn').onclick=()=>openCase(list[(idx+1)%list.length],watching);
 
   if(!$('box').open)$('box').showModal();
   $('box').scrollTop=0;
   $('notice').hidden=true;
   history.replaceState(null,'','#case-'+i.id);
+  attachPlayer(i,play);
 }
 
 async function copyText(str){
@@ -411,7 +635,7 @@ async function copyText(str){
 }
 
 $('close').onclick=()=>$('box').close();
-$('box').addEventListener('close',()=>{active=null;history.replaceState(null,'',location.href.split('#')[0]);});
+$('box').addEventListener('close',()=>{if($('box').open)return;stopPlayer();active=null;history.replaceState(null,'',location.href.split('#')[0]);});
 $('box').addEventListener('click',e=>{if(e.target===$('box'))$('box').close();});
 addEventListener('keydown',e=>{
   if(!$('box').open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -420,11 +644,14 @@ addEventListener('keydown',e=>{
 });
 
 refresh();
-const hashMatch=location.hash.match(/^#case-(\d+)$/);
-if(hashMatch){
-  const hit=data.find(x=>x.id===hashMatch[1]);
-  if(hit)openCase(hit);
+function followCaseLink(){
+  const hashMatch=location.hash.match(/^#(case|watch)-(\d+)$/);
+  if(!hashMatch)return;
+  const hit=data.find(x=>Number(x.id)===Number(hashMatch[2]));
+  if(hit)openCase(hit,hashMatch[1]==='watch');
 }
+addEventListener('hashchange',followCaseLink);
+followCaseLink();
 </script>
 </body>
 </html>

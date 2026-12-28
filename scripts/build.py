@@ -95,6 +95,8 @@ def page(cases):
         "RELATED": sum(bool(x["supplements"]) for x in cases),
     }
     text = (ROOT / "src/index.template.html").read_text(encoding="utf-8")
+    players = (ROOT / "src/players.js").read_text(encoding="utf-8")
+    text = text.replace("@@PLAYERS@@", players)
     for name, number in stats.items():
         text = text.replace("@@" + name + "@@", str(number))
     require(re.findall(r"@@[A-Z]+@@", text) == ["@@CASES@@"], "Template markers")
